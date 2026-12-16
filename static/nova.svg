@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<defs>
+<linearGradient id="shell" x2=".28" y2="1"><stop stop-color="#fff"/><stop offset=".58" stop-color="#dfdfff"/><stop offset="1" stop-color="#9185e1"/></linearGradient>
+<linearGradient id="dark" x2=".2" y2="1"><stop stop-color="#40376c"/><stop offset="1" stop-color="#171430"/></linearGradient>
+</defs>
+<path d="M22 120Q25 89 60 90T98 120" stroke="#382f63" stroke-width="4" fill="url(#shell)"/>
+<rect x="41" y="106" width="38" height="19" rx="9" fill="#514686"/><path d="M54 114h13" stroke="#abffe1" stroke-width="4" stroke-linecap="round"/>
+<g transform="rotate(-7,60,62)" stroke="#332c5b" stroke-width="3.6">
+<path d="M60 38V19"/><circle cx="60" cy="16" r="7" fill="#b5f484"/>
+<rect x="6" y="51" width="108" height="29" rx="10" fill="#8d79dd"/>
+<rect x="14" y="29" width="92" height="70" rx="30" fill="url(#shell)"/>
+<rect x="25" y="43" width="70" height="45" rx="20" fill="url(#dark)" stroke="#7974bd"/>
+<path d="M43 59v9m34-9v9" stroke="#a2ffe5" stroke-width="8" stroke-linecap="round"/>
+<path d="M54 72q6 6 12 0" fill="none" stroke="#a2ffe5" stroke-linecap="round"/>
+</g></svg>

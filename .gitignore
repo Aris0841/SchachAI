@@ -1,0 +1,10 @@
+.venv*/
+.tools/
+instance/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.browser/
+data/players/*/raw/
+data/players/*/processed/

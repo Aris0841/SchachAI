@@ -1,0 +1,88 @@
+.opponents {
+  display:flex;
+  grid-column:1/-1;
+  gap:8px;
+}
+.opponents button {flex:1; padding:7px; border:1px solid transparent}
+.opponents button[aria-pressed=true] {
+  border-color:var(--accent);
+  background:#b0e47b12;
+  color:var(--accent);
+}
+.opponents img,#content .profile-link img {width:32px;height:32px;border-radius:9px}
+#chooseNova img {background:#9e90d3}
+#setup {gap:16px}
+#momoCard {
+  display:grid;
+  grid-column:1/-1;
+  gap:12px;
+  padding:15px;
+  background:linear-gradient(130deg,#364535,#272f2b);
+  border:1px solid #85b46535;
+  border-radius:14px;
+}
+.momo-head,.farewell {display:flex;align-items:center;gap:14px}
+.momo-head img,#content .momo-head img {width:72px;height:72px;border-radius:16px;box-shadow:0 3px 15px #101a1555}
+.momo-head strong {font-size:22px;letter-spacing:-.4px}
+.momo-head small {display:block;color:#ccdecd}
+#momoCard p {font-size:14px;color:#e8efe2}
+#momoStatus {color:var(--accent)}
+#momoProfile {background:#ffffff0c;font-size:14px;padding:9px}
+#momoProfile:hover {background:#ffffff17}
+#content .momo-head strong {font-size:16px;color:var(--accent)}
+#content .farewell img {width:48px;height:48px;border-radius:12px}
+#content small,.rating {display:block;color:#afb9ba;font-size:12px}
+#content select {max-width:60%;font-size:14px}
+#modal:has(.cards) {width:min(510px,94vw);scrollbar-width:thin}
+#modal:has(.cards) header {position:sticky;top:-24px;background:var(--surface);padding:10px 0;z-index:1}
+.cards {display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.cards>div,.chart {padding:14px;background:#1d2123;border-radius:12px}
+.cards strong {font-size:22px}
+.chart h2 {margin:0 0 10px}
+.chart select {padding:6px 12px}
+.chart svg {display:block;width:100%;margin:12px 0}
+.chart polyline {stroke:var(--accent);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bar {display:grid;grid-template-columns:32% auto 13%;align-items:center;gap:8px;font-size:13px;margin:6px 0}
+.bar i {height:8px;border-radius:5px;background:linear-gradient(90deg,#6eab72,var(--accent))}
+.bar b {text-align:right}
+.player.momo-player {position:relative}
+.momo-player .name {overflow:visible}
+.momo-player .captures {position:absolute;left:205px;top:50%;transform:translateY(-50%)}
+.speech {
+  position:relative;
+  background:#364333;
+  color:#e4f7d6;
+  padding:9px 13px;
+  border:1px solid #92c56d42;
+  border-radius:13px 13px 13px 3px;
+  font-size:14px;
+  font-weight:550;
+  pointer-events:none;
+  line-height:1.28;
+  animation:arrive .2s ease-out;
+}
+.momo-player .speech {max-width:calc(100% - 255px);z-index:2}
+.momo-player:has(.speech:not([hidden])) .captures {visibility:hidden}
+@keyframes arrive {from {transform:translateY(4px);opacity:0}}
+@media(max-height:810px) {
+  #setup {gap:11px}
+  #momoCard {padding:12px;gap:9px}
+  .momo-head img {width:60px;height:60px}
+}
+@media(max-width:940px) {
+  #momoCard {gap:8px;padding:10px}
+  #momoCard .momo-head img {width:52px;height:52px;border-radius:10px}
+  #momoCard .momo-head strong {font-size:18px}
+  #momoCard p,#momoProfile {font-size:13px}
+  #momoCard:not([hidden]) ~ #colors {grid-column:1/-1}
+  #setup:has(#momoCard:not([hidden])) #colors {display:grid;grid-template-columns:repeat(3,1fr)}
+}
+@container (max-width:560px) {
+  .momo-player .speech {font-size:12px;max-width:none;flex:1;padding:6px 8px}
+  .momo-player:has(.speech:not([hidden])) .name,
+  .momo-player:has(.speech:not([hidden])) .icon {display:none}
+  .momo-player .captures {position:static;transform:none}
+  .momo-player:has(.captures) .rating {display:none}
+  .player.momo-player .name {max-width:80%;overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){.speech{animation:none}}

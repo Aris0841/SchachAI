@@ -1,0 +1,15 @@
+{
+  "files": {
+    "games.pgn": "bc7cf57f50c6db5c6a68382c840728cb70cc86d3cd7efcbb7df48f7cfc3c2549"
+  },
+  "total": 179,
+  "valid": 179,
+  "excluded": [],
+  "own": 5549,
+  "colors": {
+    "white": 91,
+    "black": 88
+  },
+  "positions": 0,
+  "optional": {}
+}

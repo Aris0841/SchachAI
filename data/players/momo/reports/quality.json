@@ -1,0 +1,86 @@
+{
+  "available": true,
+  "engine": "Stockfish 18 Limit(nodes=4000) threads=1",
+  "all": {
+    "n": 5549,
+    "scored": 4737,
+    "cpl": 111.9,
+    "types": {
+      "ok": 2430,
+      "inaccuracy": 814,
+      "mate_allowed": 293,
+      "mistake": 685,
+      "blunder": 808,
+      "mate_missed": 125,
+      "mate_other": 248,
+      "mate_kept": 146
+    },
+    "hang": 371,
+    "ignored": 603,
+    "lost_lead": 43,
+    "winning": 1309,
+    "bad_winning": 474
+  },
+  "phases": {
+    "opening": {
+      "n": 1702,
+      "scored": 1672,
+      "cpl": 112.3,
+      "types": {
+        "ok": 819,
+        "inaccuracy": 303,
+        "mate_allowed": 15,
+        "mistake": 258,
+        "blunder": 292,
+        "mate_other": 3,
+        "mate_missed": 8,
+        "mate_kept": 4
+      },
+      "hang": 135,
+      "ignored": 122,
+      "lost_lead": 5,
+      "winning": 190,
+      "bad_winning": 84
+    },
+    "middle": {
+      "n": 2437,
+      "scored": 2065,
+      "cpl": 125.3,
+      "types": {
+        "mistake": 320,
+        "ok": 975,
+        "inaccuracy": 377,
+        "mate_allowed": 169,
+        "blunder": 393,
+        "mate_missed": 75,
+        "mate_other": 71,
+        "mate_kept": 57
+      },
+      "hang": 188,
+      "ignored": 386,
+      "lost_lead": 29,
+      "winning": 643,
+      "bad_winning": 270
+    },
+    "end": {
+      "n": 1410,
+      "scored": 1000,
+      "cpl": 83.8,
+      "types": {
+        "ok": 636,
+        "mistake": 107,
+        "inaccuracy": 134,
+        "mate_allowed": 109,
+        "blunder": 123,
+        "mate_other": 174,
+        "mate_kept": 85,
+        "mate_missed": 42
+      },
+      "hang": 48,
+      "ignored": 95,
+      "lost_lead": 9,
+      "winning": 476,
+      "bad_winning": 120
+    }
+  }
+}

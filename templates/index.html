@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rochade · Schach spielen</title>
+<link rel="icon" href="/static/pieces/wn.svg">
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="stylesheet" href="/static/css/momo.css">
+<script type="module" src="/static/js/app.js"></script>
+</head>
+<body>
+{% macro icon(key) -%}<svg class="icon" aria-hidden="true"><use href="#i-{{ key }}"/></svg>{%- endmacro %}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+{% for name,path in {
+'play':'M6 4v16l13-8z',
+'games':'M4 20V5a2 2 0 0 1 2-2h13v14H7a2 2 0 0 0 0 4h12M9 7h6m-6 4h4',
+'user':'M15.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM5 20v-1a7 5 0 0 1 14 0v1',
+'help':'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM9.4 9a2.7 2.7 0 1 1 4.1 2.3Q12 12 12 13.6m0 3h.01',
+'flip':'M3 10a9 9 0 0 1 15-4l2 2m0-5v5h-5M21 14a9 9 0 0 1-15 4l-2-2m0 5v-5h5',
+'sound':'M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12',
+'mute':'M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5',
+'undo':'M9 5l-6 6 6 6M4 11h10q7 0 7 8',
+'flag':'M5 21V4q4-3 8 0t7 0v10q-3 3-7 0t-8 0',
+'close':'M6 6l12 12M6 18 18 6',
+'plus':'M5 12h14M12 5v14',
+'download':'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+'left':'M15 5l-7 7 7 7','right':'M9 5l7 7-7 7','first':'M18 5l-7 7 7 7M6 5v14','last':'M6 5l7 7-7 7M18 5v14',
+'list':'M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1',
+'board':'M4 4h16v16H4zM4 12h16M12 4v16M6 6h4v4H6zm8 8h4v4h-4z',
+'infinity':'M12 12C9 8 8 7 6 7a5 5 0 0 0 0 10c4 0 8-10 12-10a5 5 0 0 1 0 10q-3 0-6-5',
+'shuffle':'M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2q2 0 4-3m6-7q2-2 4-2h2m-3-3 3 3-3 3'
+}.items() %}<symbol id="i-{{name}}" viewBox="0 0 24 24"><path d="{{path}}"/></symbol>{% endfor %}
+</svg>
+<nav>
+<div class="brand" title="Rochade"><svg viewBox="0 0 44 48" aria-hidden="true"><path fill="currentColor" d="M8 39q1-10 13-16l-5-2-8 5-6-6L16 5l-1-5 11 5q16 4 14 34H27q4-10-2-17 1 10-7 17zM7 42h34v5H7z"/><path d="M14 15l7-5-1 5z" fill="#191c1e"/></svg><strong>Rochade</strong></div>
+<button id="home" class="active">{{icon('board')}}Spielen</button>
+<button id="archive">{{icon('games')}}Partien</button>
+<button id="profiles">{{icon('user')}}Profile</button>
+<button id="audio" aria-label="Ton umschalten" title="Ton umschalten">{{icon('sound')}}</button>
+<button id="help">{{icon('help')}}Hilfe</button>
+</nav>
+<main>
+<section id="table" aria-label="Schachtisch">
+<div class="player" id="top"></div>
+<div id="board" aria-label="Schachbrett"></div>
+<div class="player" id="bottom"></div>
+<button class="mini" id="flip" aria-label="Brett drehen" title="Brett drehen">{{icon('flip')}}</button>
+</section>
+<aside>
+<section id="setup">
+<h1>Neue Partie</h1>
+<div class="opponents" role="group" aria-label="Gegner wählen">
+<button id="chooseNova" aria-pressed="true"><img src="/static/nova.svg" alt="">Nova</button>
+<button id="chooseMomo" aria-pressed="false" disabled><img src="/static/avatars/momo.png" alt="">Momo</button>
+</div>
+<div id="novaCard" class="banner"><span>Dein Gegner</span><strong>Nova</strong><small>Schachcomputer</small><img src="/static/nova.svg" alt=""></div>
+<section id="momoCard" hidden>
+<div class="momo-head"><img src="/static/avatars/momo.png" alt=""><div><strong>Momo</strong><small>Personalisierter Trainingsgegner</small></div></div>
+<p>Trainiert anhand seiner echten Schachpartien. Unberechenbar auf dem Brett, zuverlässig beim Hellen.</p>
+<small id="momoStatus"></small>
+<button id="momoProfile">{{icon('user')}}Profil &amp; Einstellungen</button>
+</section>
+<fieldset id="levels"><legend>Spielstärke</legend>
+{% for id,label in [('easy','Anfänger'), ('normal','Normal'), ('hard','Fortgeschritten')] %}
+<button data-level="{{id}}"><i class="bars b{{loop.index}}"><b></b><b></b><b></b></i>{{label}}</button>
+{% endfor %}</fieldset>
+<fieldset id="colors"><legend>Deine Farbe</legend>
+<button data-color="white"><img src="/static/pieces/wk.svg" alt="">Weiß</button>
+<button data-color="random">{{icon('shuffle')}}Zufällig</button>
+<button data-color="black"><img src="/static/pieces/bk.svg" alt="">Schwarz</button>
+</fieldset>
+<button class="primary" id="start">{{icon('play')}}Partie starten</button>
+<button id="cancel" hidden>Zurück zur Partie</button>
+</section>
+<section id="match" hidden>
+<header><h1 id="title">Gegen Computer</h1><a id="download" title="PGN exportieren" aria-label="PGN exportieren" class="mini">{{icon('download')}}</a></header>
+<div id="status" role="status"></div>
+<h2>{{icon('list')}}Zugverlauf</h2>
+<div id="history"></div>
+<div id="transport">
+{% for key,label in [('first','Anfang'),('left','Zurück'),('right','Weiter'),('last','Ende')] %}
+<button id="{{key}}" title="{{label}}" aria-label="{{label}}">{{icon(key)}}</button>
+{% endfor %}
+</div>
+<div id="actions"><button id="undo">{{icon('undo')}}Zurücknehmen</button><button id="resign">{{icon('flag')}}Aufgeben</button></div>
+<button id="claim" hidden>Remis reklamieren</button>
+<button id="restart">{{icon('flip')}}Neu starten</button>
+<button class="primary" id="new">{{icon('plus')}}Neue Partie</button>
+<button id="back" hidden>Zurück zum Spiel</button>
+</section>
+</aside>
+</main>
+<dialog id="modal"><header><h1 id="heading"></h1><button id="close" class="mini" aria-label="Schließen">{{icon('close')}}</button></header><div id="content"></div></dialog>
+<div id="toast" role="alert" hidden></div>
+</body></html>

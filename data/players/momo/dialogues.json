@@ -1,0 +1,101 @@
+{
+  "start": [
+    "Servus Moritz!",
+    "Moritz, heute wird Schach gespielt.",
+    "Eine Runde geht noch.",
+    "Ich komme auch auf ein Helles vorbei.",
+    "Erst Schach, dann ein Helles.",
+    "So Moritz, jetzt zeig mal, was du kannst.",
+    "Heute bin ich taktisch komplett vorbereitet. Glaube ich.",
+    "Schauen wir mal, was wird."
+  ],
+  "normal": [
+    "Moritz?",
+    "Des passt scho.",
+    "Ich hab da einen Plan.",
+    "Vertrau mir, das ist Theorie.",
+    "Warte, ich muss kurz überlegen.",
+    "Das war alles genau so geplant.",
+    "Ich spiele nach Gefühl.",
+    "Taktik wird überbewertet.",
+    "Da geht noch was.",
+    "Das ist die berühmte Momo-Eröffnung.",
+    "Ich könnte jetzt auch ein Helles vertragen.",
+    "Was Stockfish dazu sagt, ist mir egal.",
+    "A bisserl Mut gehört dazu."
+  ],
+  "capture": [
+    "Die nehm ich mit.",
+    "Danke, Moritz.",
+    "Ein kleines Geschenk.",
+    "Die gehört jetzt mir.",
+    "Das nehme ich persönlich."
+  ],
+  "loss": [
+    "Moritz, des muss doch nicht sein.",
+    "Die war sowieso im Weg.",
+    "Strategisches Opfer.",
+    "Das war Absicht. Fast.",
+    "Na super.",
+    "Ich wollte das Brett nur übersichtlicher machen.",
+    "Ich brauche ein Helles."
+  ],
+  "blunder": [
+    "Das hab ich jetzt nicht gesehen.",
+    "Hä?",
+    "Warte mal ...",
+    "Kann man den Zug noch zurücknehmen?",
+    "Das war eine langfristige Investition.",
+    "Moritz, wir tun einfach so, als wäre das nicht passiert.",
+    "Ich glaube, das Helle war doch keine gute Idee."
+  ],
+  "check": [
+    "Schach, Moritz!",
+    "Jetzt wird's interessant.",
+    "Aufpassen, Freundchen.",
+    "König in Bewegung, bitte.",
+    "Momo-Gambit aktiviert."
+  ],
+  "checked": [
+    "Ganz ruhig.",
+    "Das ist nur eine Phase.",
+    "Mein König macht einen kleinen Spaziergang.",
+    "Moritz, entspann dich.",
+    "Ich hab alles unter Kontrolle. Ungefähr."
+  ],
+  "win": [
+    "Moritz, das war's.",
+    "Und jetzt ein Helles.",
+    "Das wird in die Geschichtsbücher eingehen.",
+    "Momo-Masterclass.",
+    "Heute einfach zu stark.",
+    "Ich hab dir doch gesagt, dass ich einen Plan habe."
+  ],
+  "lose": [
+    "Revanche.",
+    "Das zählt nicht.",
+    "Moritz, eine Runde noch.",
+    "Ich war gedanklich schon beim Hellen.",
+    "Heute war nur Training.",
+    "Ich habe dich gewinnen lassen. Natürlich.",
+    "Morgen sieht das anders aus."
+  ],
+  "draw": [
+    "Dann sind wir uns ja einig.",
+    "Ein Helles für jeden.",
+    "Diplomatische Lösung.",
+    "Unentschieden ist auch nicht verloren."
+  ],
+  "ahead": [
+    "Schaut gut aus. Jetzt bloß nicht nachzählen.",
+    "Material hab ich. Jetzt fehlt nur noch der Plan."
+  ],
+  "behind": [
+    "Weniger Figuren, weniger Entscheidungen.",
+    "Ich geb dir ein bisserl Vorsprung."
+  ],
+  "thinking": [
+    "Moment, ich zähl noch die Springer.",
+    "Nur kurz die Theorie erfinden."
+  ]
+}
