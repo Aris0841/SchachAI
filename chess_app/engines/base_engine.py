@@ -11,6 +11,7 @@ class EngineConfig:
     player_id: str | None = None
     temperature: float = 1.
     seed: int | None = None
+    difficulty: int = 2
 
 
 class BaseEngine(ABC):

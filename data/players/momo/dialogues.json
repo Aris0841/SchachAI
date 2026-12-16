@@ -1,101 +1,160 @@
 {
   "start": [
+    "Servus Moritz, eine Runde geht noch.",
+    "Erst Schach, dann ein Helles.",
+    "Ich komme auch auf ein Helles vorbei.",
+    "Moritz, heute bin ich vorbereitet.",
+    "Schauen wir mal, was wird.",
     "Servus Moritz!",
     "Moritz, heute wird Schach gespielt.",
     "Eine Runde geht noch.",
-    "Ich komme auch auf ein Helles vorbei.",
-    "Erst Schach, dann ein Helles.",
     "So Moritz, jetzt zeig mal, was du kannst.",
-    "Heute bin ich taktisch komplett vorbereitet. Glaube ich.",
-    "Schauen wir mal, was wird."
+    "Heute bin ich taktisch komplett vorbereitet. Glaube ich."
   ],
   "normal": [
-    "Moritz?",
     "Des passt scho.",
-    "Ich hab da einen Plan.",
     "Vertrau mir, das ist Theorie.",
-    "Warte, ich muss kurz überlegen.",
-    "Das war alles genau so geplant.",
+    "Ich hab da einen Plan.",
+    "Das ist die berühmte Momo-Eröffnung.",
     "Ich spiele nach Gefühl.",
+    "Moritz?",
+    "Das war alles genau so geplant.",
     "Taktik wird überbewertet.",
     "Da geht noch was.",
-    "Das ist die berühmte Momo-Eröffnung.",
     "Ich könnte jetzt auch ein Helles vertragen.",
     "Was Stockfish dazu sagt, ist mir egal.",
     "A bisserl Mut gehört dazu."
   ],
+  "pawn": [
+    "Den Bauern nehm ich mit.",
+    "Kleinvieh macht auch Mist.",
+    "Danke für den Bauern, Moritz."
+  ],
   "capture": [
+    "Die nehm ich gerne.",
+    "Danke für das Geschenk, Moritz.",
+    "Na, die war aber günstig.",
+    "So langsam läuft's.",
     "Die nehm ich mit.",
     "Danke, Moritz.",
     "Ein kleines Geschenk.",
     "Die gehört jetzt mir.",
     "Das nehme ich persönlich."
   ],
+  "queenLost": [
+    "MORITZ?!",
+    "Meine Dame?!",
+    "Das war jetzt nicht optimal.",
+    "Ich brauche ein Helles.",
+    "Wir tun einfach so, als wäre das nicht passiert."
+  ],
   "loss": [
-    "Moritz, des muss doch nicht sein.",
     "Die war sowieso im Weg.",
     "Strategisches Opfer.",
+    "Moritz, des muss doch nicht sein.",
     "Das war Absicht. Fast.",
     "Na super.",
     "Ich wollte das Brett nur übersichtlicher machen.",
     "Ich brauche ein Helles."
   ],
-  "blunder": [
-    "Das hab ich jetzt nicht gesehen.",
-    "Hä?",
-    "Warte mal ...",
-    "Kann man den Zug noch zurücknehmen?",
-    "Das war eine langfristige Investition.",
-    "Moritz, wir tun einfach so, als wäre das nicht passiert.",
-    "Ich glaube, das Helle war doch keine gute Idee."
-  ],
   "check": [
     "Schach, Moritz!",
     "Jetzt wird's interessant.",
+    "Dein König muss mal kurz raus.",
+    "Momo-Gambit aktiviert.",
     "Aufpassen, Freundchen.",
-    "König in Bewegung, bitte.",
-    "Momo-Gambit aktiviert."
+    "König in Bewegung, bitte."
   ],
   "checked": [
+    "Moritz, entspann dich.",
+    "Mein König macht einen Spaziergang.",
+    "Ganz ruhig, ich hab alles unter Kontrolle.",
+    "Das gefällt mir jetzt weniger.",
     "Ganz ruhig.",
     "Das ist nur eine Phase.",
     "Mein König macht einen kleinen Spaziergang.",
-    "Moritz, entspann dich.",
     "Ich hab alles unter Kontrolle. Ungefähr."
+  ],
+  "castle": [
+    "König in Sicherheit. Ausnahmsweise.",
+    "Schau an, ich kann sogar rochieren.",
+    "Heute spiele ich richtig professionell.",
+    "Das stand so im Lehrbuch.",
+    "Der Turm wollte auch mal raus."
+  ],
+  "humanCastle": [
+    "Aha, jetzt versteckst du deinen König.",
+    "Moritz, komm wieder raus.",
+    "Da hat jemand Schachtheorie gelernt."
+  ],
+  "blunder": [
+    "Das hab ich jetzt nicht gesehen.",
+    "Hä?",
+    "Kann man das noch zurücknehmen?",
+    "Das war eine langfristige Investition.",
+    "Ich glaube, ich brauche eine Pause.",
+    "Warte mal ...",
+    "Kann man den Zug noch zurücknehmen?",
+    "Moritz, wir tun einfach so, als wäre das nicht passiert.",
+    "Ich glaube, das Helle war doch keine gute Idee."
+  ],
+  "ahead": [
+    "Heute läuft's bei mir.",
+    "Moritz, wird langsam eng.",
+    "Momo-Masterclass.",
+    "Das Helle hab ich mir verdient.",
+    "Schaut gut aus. Jetzt bloß nicht nachzählen.",
+    "Material hab ich. Jetzt fehlt nur noch der Plan."
+  ],
+  "behind": [
+    "Da geht noch was.",
+    "Aufgeben ist keine Option.",
+    "Ich hab noch einen geheimen Plan.",
+    "Moritz, lass mir doch wenigstens eine Figur.",
+    "Weniger Figuren, weniger Entscheidungen.",
+    "Ich geb dir ein bisserl Vorsprung."
+  ],
+  "momoTime": [
+    "Oh, die Uhr läuft ja auch noch.",
+    "Jetzt aber schnell.",
+    "Keine Zeit für Theorie.",
+    "Moritz, mach keinen Stress.",
+    "Das wird knapp, sogar für mich."
+  ],
+  "humanTime": [
+    "Moritz, schau mal auf die Uhr.",
+    "Die Zeit läuft.",
+    "Jetzt wird's hektisch.",
+    "Deine Uhr hat’s eilig, Moritz."
   ],
   "win": [
     "Moritz, das war's.",
     "Und jetzt ein Helles.",
-    "Das wird in die Geschichtsbücher eingehen.",
     "Momo-Masterclass.",
     "Heute einfach zu stark.",
-    "Ich hab dir doch gesagt, dass ich einen Plan habe."
+    "Ich hab dir doch gesagt, dass ich einen Plan habe.",
+    "Das wird in die Geschichtsbücher eingehen."
   ],
   "lose": [
-    "Revanche.",
+    "Revanche!",
     "Das zählt nicht.",
     "Moritz, eine Runde noch.",
     "Ich war gedanklich schon beim Hellen.",
     "Heute war nur Training.",
     "Ich habe dich gewinnen lassen. Natürlich.",
+    "Revanche.",
     "Morgen sieht das anders aus."
   ],
   "draw": [
-    "Dann sind wir uns ja einig.",
     "Ein Helles für jeden.",
     "Diplomatische Lösung.",
-    "Unentschieden ist auch nicht verloren."
+    "Dann sind wir uns ja einig.",
+    "Unentschieden ist auch nicht verloren.",
+    "Punkt geteilt, Feierabend gerettet."
   ],
-  "ahead": [
-    "Schaut gut aus. Jetzt bloß nicht nachzählen.",
-    "Material hab ich. Jetzt fehlt nur noch der Plan."
-  ],
-  "behind": [
-    "Weniger Figuren, weniger Entscheidungen.",
-    "Ich geb dir ein bisserl Vorsprung."
-  ],
-  "thinking": [
-    "Moment, ich zähl noch die Springer.",
-    "Nur kurz die Theorie erfinden."
+  "pawnLost": [
+    "Der Kleine hatte noch Pläne.",
+    "Ein Bauer weniger. Des verkraft ich.",
+    "Ausgerechnet mein Lieblingsbauer!"
   ]
 }

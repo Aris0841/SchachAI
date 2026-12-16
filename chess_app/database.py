@@ -51,7 +51,10 @@ def init_db(app):
     Path(app.config["DATABASE"]).parent.mkdir(parents=True, exist_ok=True)
     with app.app_context(), db() as conn:
         conn.executescript(SCHEMA)
-        if "model_version" not in {r["name"] for r in conn.execute("PRAGMA table_info(games)")}:
-            conn.execute("ALTER TABLE games ADD COLUMN model_version INTEGER")
+        columns = {r["name"] for r in conn.execute("PRAGMA table_info(games)")}
+        for name, spec in (("model_version", "INTEGER"), ("clock", "TEXT"),
+                           ("momo_difficulty", "INTEGER NOT NULL DEFAULT 2")):
+            if name not in columns:
+                conn.execute(f"ALTER TABLE games ADD COLUMN {name} {spec}")
         conn.execute("INSERT OR IGNORE INTO settings VALUES ('secret', ?)", (secrets.token_hex(32),))
         app.secret_key = conn.execute("SELECT value FROM settings WHERE key='secret'").fetchone()[0]

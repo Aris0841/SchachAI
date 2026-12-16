@@ -1,6 +1,7 @@
 import chess
 
 from . import Problem
+from . import clock
 
 REASONS = {
     chess.Termination.CHECKMATE: "Schachmatt",
@@ -47,8 +48,22 @@ def outcome(board, claim=False):
     return None, None
 
 
+def rook_move(board, move):
+    if not board.is_castling(move):
+        return None
+    rank = "1" if board.turn else "8"
+    src, dst = ("h", "f") if board.is_kingside_castling(move) else ("a", "d")
+    return src + rank + dst + rank
+
+
 def legal(board):
-    return [{"uci": move.uci(), "capture": board.is_capture(move)} for move in board.legal_moves]
+    targets = []
+    for move in board.legal_moves:
+        target = dict(uci=move.uci(), capture=board.is_capture(move))
+        if rook := rook_move(board, move):
+            target["rook"] = rook
+        targets.append(target)
+    return targets
 
 
 def describe(game, ply=None):
@@ -64,12 +79,16 @@ def describe(game, ply=None):
     for index, uci in enumerate(moves):
         move = board.parse_uci(uci)
         side = color(board.turn)
-        notation.append(dict(number=board.fullmove_number, side=side, san=board.san(move), uci=uci))
-        if index < ply and board.is_capture(move):
+        entry = dict(number=board.fullmove_number, side=side, san=board.san(move), uci=uci,
+                     rook=rook_move(board, move), captured=None)
+        notation.append(entry)
+        if board.is_capture(move):
             victim = move.to_square
             if board.is_en_passant(move):
                 victim += -8 if board.turn else 8
-            captures[side].append(board.piece_at(victim).symbol())
+            entry["captured"] = board.piece_at(victim).symbol()
+            if index < ply:
+                captures[side].append(entry["captured"])
         board.push(move)
         if index + 1 == ply:
             view = board.copy(stack=False)
@@ -81,9 +100,11 @@ def describe(game, ply=None):
     check = chess.square_name(view.king(view.turn)) if view.is_check() else None
     return dict(id=game["id"], version=game["version"], color=game["color"],
                 modelVersion=game["model_version"] if game["level"] == "momo" else None,
+                momoDifficulty=game["momo_difficulty"] if game["level"] == "momo" else None,
+                clock=clock.snapshot(game),
                 level=game["level"], white=game["white"], black=game["black"],
                 result=game["result"], reason=game["reason"], live=live, turn=color(view.turn),
                 fen=view.fen(), pieces=pieces, check=check, captures=captures, advantage=advantage,
                 history=notation, ply=ply, legal=legal(board) if live and human else [],
                 canClaim=live and human and board.can_claim_draw(),
-                canUndo=live and len(moves) > int(game["color"] == "black"))
+                canUndo=live and len(moves) >= (2 if human else 1))

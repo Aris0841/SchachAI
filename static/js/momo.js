@@ -1,4 +1,5 @@
-import {$, api, button, dialog, el} from './ui.js';
+import {$, api, dialog, el} from './ui.js';
+import {Speaker, cadence, duration} from './dialogue.js';
 
 export const avatar = '/static/avatars/momo.png';
 export let momo = {available:false};
@@ -6,11 +7,24 @@ const bubble = el('div', undefined, 'speech');
 bubble.setAttribute('role','status');
 bubble.hidden = true;
 const percent = n => (100*n).toLocaleString('de-DE',{maximumFractionDigits:1})+' %';
-const frequency = {
-  off:[Infinity,0,0], rare:[20000,.05,.22], normal:[9500,.16,.55], often:[4500,.38,.85]
-};
 let mode = localStorage.getItem('momoFrequency') || 'normal';
-if (!Object.hasOwn(frequency, mode)) mode = 'normal';
+if (!Object.hasOwn(cadence,mode)) mode = 'normal';
+const speaker = new Speaker();
+let timeout;
+
+function bindFrequency(select) {
+  for (const [key,label] of Object.entries({off:'Aus',rare:'Selten',normal:'Normal',often:'Häufig'}))
+    select.add(new Option(label,key));
+  select.value = mode;
+  select.onchange = () => {
+    mode = select.value;
+    localStorage.setItem('momoFrequency',mode);
+    $('speechMode').value = mode;
+    speaker.nextPairs = null;
+    if (mode === 'off') silence();
+  };
+}
+bindFrequency($('speechMode'));
 
 export async function loadMomo() {
   momo = await api('momo');
@@ -21,68 +35,40 @@ export async function loadMomo() {
   if (!momo.available) $('chooseMomo').textContent = 'Momo · offline';
 }
 
-export function situation(game, own) {
-  if (game.result) return game.result === '1/2-1/2' ? 'draw' :
-    game.result === (game.color === 'white' ? '1-0' : '0-1') ? 'lose' : 'win';
-  if (!game.history.length) return 'start';
-  if (own && game.blunder) return 'blunder';
-  if (game.check) return own ? 'check' : 'checked';
-  if (game.history.at(-1).san.includes('x')) return own ? 'capture' : 'loss';
-  const lead = game.advantage * (game.color === 'black' ? 1 : -1);
-  return lead >= 3 ? 'ahead' : lead <= -3 ? 'behind' : 'normal';
-}
-
-export class Speaker {
-  constructor() {
-    this.lastTime = -Infinity;
-    this.previous = '';
-  }
-  pick(event, lines, setting, now=Date.now(), rng=Math.random) {
-    if (setting === 'off') return '';
-    const [gap,ordinary,special] = frequency[setting];
-    const priority = ['start','win','lose','draw'].includes(event);
-    const chance = ['normal','ahead','behind'].includes(event) ? ordinary : special;
-    if (!priority && (now-this.lastTime < gap || rng() >= chance)) return '';
-    const choices = (lines[event] || []).filter(t => t !== this.previous);
-    if (!choices.length) return '';
-    this.previous = choices[Math.floor(rng()*choices.length)];
-    this.lastTime = now;
-    return this.previous;
-  }
-}
-
-const speaker = new Speaker();
-let timeout;
 export function silence() {
   clearTimeout(timeout);
   bubble.hidden = true;
+  bubble.closest('.farewell')?.remove();
   bubble.remove();
 }
 
-export function speak(game, own=false, event=null) {
-  if (game.level !== 'momo') return;
-  const type = event || situation(game, own);
-  const text = speaker.pick(type,momo.dialogues,mode);
-  if (!text) return;
+export function resetSpeech(game) {
   silence();
-  bubble.dataset.event = type;
-  bubble.textContent = text;
+  speaker.reset(game.id,game.version);
+  speaker.lastPly = game.ply;
+}
+
+export function speak(before, game, kind) {
+  if (game.level !== 'momo') return;
+  if (game.result) silence();
+  const line = speaker.consume(before,game,kind,momo.dialogues,mode);
+  if (!line) return;
+  silence();
+  bubble.dataset.event = line.type;
+  bubble.dataset.eventId = line.eventId;
+  bubble.textContent = line.text;
   bubble.hidden = false;
-  const host = game.result ? $('content') : document.querySelector('.momo-player');
   if (game.result) {
     const row = el('div',undefined,'farewell');
     row.append(portrait(),bubble);
-    host.prepend(row);
-    timeout = setTimeout(()=>{ row.remove(); silence(); },6500);
-  } else {
-    host?.append(bubble);
-    timeout = setTimeout(silence,5500);
-  }
+    $('content').prepend(row);
+  } else document.querySelector('.momo-player')?.append(bubble);
+  timeout = setTimeout(silence, duration);
 }
 
 export function attachSpeech(node) {
   node.classList.add('momo-player');
-  if (!bubble.hidden) node.append(bubble);
+  if (!bubble.hidden && bubble.parentNode !== node) node.append(bubble);
 }
 
 function portrait() {
@@ -133,14 +119,7 @@ function trend(history) {
 export function momoProfile() {
   const settings = el('select');
   settings.id = 'frequency';
-  for (const [key,label] of Object.entries({off:'Deaktiviert',rare:'Selten',normal:'Normal',often:'Häufig'}))
-    settings.add(new Option(label,key));
-  settings.value = mode;
-  settings.onchange = () => {
-    mode = settings.value;
-    localStorage.setItem('momoFrequency',mode);
-    if (mode === 'off') silence();
-  };
+  bindFrequency(settings);
   const label = el('label','Momo-Sprüche');
   label.htmlFor = 'frequency';
   const controls = el('div',undefined,'row');

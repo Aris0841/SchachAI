@@ -18,6 +18,22 @@ def exercise(browser, url, app):
     page.on("response", lambda r: errors.append(r.url) if r.url.startswith(url) and r.status >= 400 else None)
     page.set_default_timeout(8000)
     page.set_default_navigation_timeout(60000)
+    page.add_init_script("""{
+      window.clockTickerCount = 0;
+      window.pieceFlights = [];
+      const interval = window.setInterval;
+      window.setInterval = (fn, delay, ...args) => {
+        if (delay === 80) window.clockTickerCount++;
+        return interval(fn, delay, ...args);
+      };
+      const animate = Element.prototype.animate;
+      Element.prototype.animate = function(...args) {
+        const key = this.closest('.square')?.dataset.square;
+        if (key) window.pieceFlights.push(key);
+        return animate.apply(this,args);
+      };
+    }""")
+    page.emulate_media(reduced_motion="no-preference")
 
     def square(key):
         return page.locator(f'[data-square="{key}"]')
@@ -100,6 +116,9 @@ def exercise(browser, url, app):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.click("#new")
     page.click("#chooseMomo")
+    assert page.input_value("#momoDifficulty") == "2"
+    page.select_option("#momoDifficulty", "3")
+    page.select_option("#preset", "3+2")
     page.click("#momoProfile")
     assert page.locator(".cards strong").first.inner_text() != "0"
     assert page.input_value("#frequency") == "normal"
@@ -108,6 +127,17 @@ def exercise(browser, url, app):
     page.click('[data-color="white"]')
     page.click("#start")
     page.wait_for_selector('.speech[data-event="start"]')
+    assert page.locator(".clock.running").count() == 1
+    assert page.locator("#bottom .clock.running").count() == 1
+    assert page.evaluate("window.clockTickerCount") == 1
+    assert page.locator(".speech").count() == 1
+    assert page.evaluate("""() => document.querySelector('.speech').getBoundingClientRect().bottom
+      <= document.getElementById('board').getBoundingClientRect().top""")
+    page.click("#liveMomo")
+    page.select_option("#frequency", "off")
+    assert not page.locator(".speech:visible").count()
+    page.select_option("#frequency", "often")
+    page.click("#close")
     square("e2").tap()
     square("e4").tap()
     moves(2)
@@ -125,24 +155,53 @@ def exercise(browser, url, app):
     page.click("#start")
     moves(1)
     assert not page.locator(".speech:visible").count()
-    assert page.evaluate("""async () => {
-      const {Speaker, situation} = await import('/static/js/momo.js');
-      const speaker = new Speaker(), texts = {normal:['A','B'],win:['C']};
-      const game = {history:[{san:'Qxe4'}],color:'black',advantage:4};
-      const pick = (when,mode='normal',chance=0) =>
-        speaker.pick('normal',texts,mode,when,()=>chance);
-      return pick(0,'off')==='' && pick(0)==='A' && pick(2000)==='' &&
-        pick(10000)==='B' && pick(40000,'rare',.2)==='' && pick(40000,'often',.2)==='A' &&
-        speaker.pick('win',texts,'rare',40001)==='C' &&
-        situation(game,true)==='capture' && situation(game,false)==='loss' &&
-        situation({...game,check:'e8'},true)==='check' &&
-        situation({...game,check:'e1'},false)==='checked' &&
-        situation({...game,blunder:true},true)==='blunder' &&
-        situation({...game,result:'0-1',blunder:true},true)==='lose' &&
-        situation({...game,result:'1/2-1/2'},true)==='draw' &&
-        situation({...game,history:[{san:'e4'}]},true)==='ahead';
-    }""")
+    assert page.evaluate(Path(__file__).with_name("dialogue_checks.js").read_text(encoding="utf8"))
     print("Momo profile, both sides, speech, events, priority and cooldown OK")
+    page.reload()
+    moves(1)
+    page.click("#new")
+    assert page.input_value("#momoDifficulty") == "3" and page.input_value("#preset") == "3+2"
+    page.click("#chooseNova")
+    page.click('[data-color="white"]')
+    page.select_option("#preset","none")
+    page.click("#start")
+    page.click("#content .primary")
+    moves(0)
+    assert page.locator(".clock.unlimited").count() == 2
+    with app.app_context(), db() as conn:
+        conn.execute("UPDATE games SET initial=? WHERE active=1", ("4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1",))
+    page.reload()
+    ready()
+    square("e1").click()
+    for key in ("g1","c1"):
+        assert "target" in square(key).get_attribute("class")
+    square("g1").click()
+    moves(2)
+    assert page.locator("#history button").first.inner_text() == "O-O"
+    assert page.evaluate("window.pieceFlights.slice(0,2)") == ["g1","f1"]
+    page.click("#undo")
+    moves(0)
+    square("e1").drag_to(square("c1"))
+    moves(2)
+    assert page.locator("#history button").first.inner_text() == "O-O-O"
+    assert page.evaluate("window.pieceFlights.includes('c1') && window.pieceFlights.includes('d1')")
+    page.click("#undo")
+    moves(0)
+    square("e1").drag_to(square("h1"))
+    moves(2)
+    assert square("f1").locator("img").get_attribute("src").endswith("wr.svg")
+    page.click("#new")
+    page.select_option("#preset","custom")
+    page.fill("#minutes","0.05")
+    page.fill("#increment","0")
+    page.click("#start")
+    page.click("#content .primary")
+    page.wait_for_selector("#bottom .clock.urgent")
+    assert page.evaluate("window.clockTickerCount") == 1
+    page.wait_for_selector("#content p:text('Zeitüberschreitung')")
+    assert page.locator(".clock.running").count() == 0
+    assert page.locator("#bottom .clock").inner_text() == "0:00.0"
+    print("Clock persistence, timeout, click and drag castling OK")
     assert not errors, errors
     print("Mobile layout, profiles and import OK, no JS or local HTTP errors")
 

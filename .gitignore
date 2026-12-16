@@ -8,3 +8,16 @@ __pycache__/
 .browser/
 data/players/*/raw/
 data/players/*/processed/
+.env
+.env.*
+*.sqlite*
+*.db
+*.pgn
+*.key
+*.pem
+*.log
+*.tmp
+*.npz
+*.zip
+*.exe
+*.bak

@@ -1,0 +1,97 @@
+.clock {
+  flex:none;
+  margin-left:auto;
+  min-width:5.2em;
+  padding:.25em .6em;
+  border:1px solid #ffffff0b;
+  border-radius:9px;
+  background:#272b30;
+  color:#b8bdc7;
+  text-align:center;
+  font-size:clamp(17px,3.3cqw,25px);
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  line-height:1.28;
+}
+.clock.running {color:#ebffd8;background:#354332;border-color:#94c66d}
+.clock.low {color:#ff9797}
+.clock.running.low {border-color:#e66a67;background:#462f32}
+.clock.urgent {color:#ffecef;background:#773b3d}
+.clock.running.urgent {background:#ae353b;border-color:#ff8b89;color:white}
+.clock.unlimited {font-size:27px;min-width:auto;background:none;border:none;padding:0}
+#momoOptions,#timeOptions {
+  grid-column:1/-1;
+  display:grid;
+  min-width:0;
+  gap:6px;
+  font-weight:600;
+}
+#setup select,#customTime input {
+  display:block;
+  min-width:0;
+  width:100%;
+  padding:10px 12px;
+  border:1px solid var(--line);
+  cursor:pointer;
+  font-size:14px;
+}
+#setup select:focus,#customTime input:focus {border-color:var(--accent)}
+#customTime,.choice {display:flex;align-items:center;gap:12px}
+#customTime label {flex:1;min-width:0;font-size:13px;color:#c9cdd5}
+#customTime input {margin-top:4px;color:white}
+#setup #speechMode {width:55%;margin-left:auto}
+#strengthHint {color:#c3c8d0;font-weight:400;line-height:1.35;min-height:2.7em}
+#liveMomo {padding:6px;font-size:13px;background:#b0e47b0e;color:#cae2b2}
+#liveMomo:hover {background:#b0e47b26}
+#match:has(#liveMomo:not([hidden])) {gap:9px}
+#momoCard {gap:8px}
+#momoCard .momo-head img {width:56px;height:56px;border-radius:12px}
+#momoCard .momo-head strong {font-size:19px}
+#momoCard p {font-size:13px}
+#momoProfile {padding:5px}
+#setup:has(#momoOptions:not([hidden])) {gap:11px}
+.momo-player .speech {order:1;min-width:0;font-size:13px;padding:7px 10px;max-width:none;flex:1}
+.momo-player .clock {order:2}
+.player .name {min-width:0;flex-shrink:1}
+.momo-player .captures {max-width:calc(100% - 340px);overflow:hidden}
+@container (max-width:640px) {
+  .momo-player:has(.speech:not([hidden])) .name {display:none}
+  .momo-player .speech {font-size:12px;padding:5px 8px;line-height:1.2}
+  .momo-player .captures {position:static;transform:none;max-width:none}
+  .momo-player:has(.captures) .rating {display:none}
+  .player.momo-player .name {overflow:hidden}
+}
+@container (max-width:400px) {
+  .player {gap:6px}
+  .player .clock {min-width:4.6em;padding:.3em .35em;font-size:16px}
+  .player .clock.unlimited {min-width:0;font-size:23px}
+  .momo-player .speech {font-size:11px;padding:4px 6px}
+  .momo-player .name small {display:none}
+}
+@media(min-width:941px) and (max-height:870px) {
+  #setup:has(#momoOptions:not([hidden])) {gap:9px}
+  #momoOptions,#timeOptions {gap:4px;font-size:14px}
+  #momoCard p {display:none}
+  #setup select,#customTime input {padding:7px 9px}
+  #momoCard {padding:9px 13px;gap:5px}
+  #momoCard .momo-head img {width:44px;height:44px}
+  #colors button {flex-direction:row;padding:9px 0;gap:4px}
+  #colors img,#colors svg {width:27px;height:27px}
+  #strengthHint {font-size:12px;min-height:2.7em}
+  #setup:has(#momoOptions:not([hidden])) h1 {font-size:21px}
+}
+@media(max-width:940px),(max-aspect-ratio:6/5),(max-height:580px) {
+  #setup {gap:12px}
+  #setup select,#customTime input {font-size:16px}
+  #momoOptions,#timeOptions {font-size:14px}
+  #customTime {flex-wrap:wrap}
+  #strengthHint {min-height:0}
+  #momoCard .momo-head {gap:9px}
+  #momoCard .momo-head small {font-size:11px}
+}
+@media(max-width:480px) {
+  #setup {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #setup:has(#momoCard:not([hidden])) #colors button {justify-content:center;gap:3px;padding:5px 0}
+  #setup:has(#momoCard:not([hidden])) #colors img {width:20px;height:20px}
+  .player.momo-player .name small {margin-left:5px}
+}

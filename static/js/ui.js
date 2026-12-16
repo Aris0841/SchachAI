@@ -81,8 +81,8 @@ $('help').onclick = () => {
   const credit = el('a','Figuren und Lizenz');
   credit.href = '/static/pieces/README.txt';
   credit.target = '_blank';
-  dialog('Hilfe',el('p','Wähle deine Farbe und die Spielstärke von Nova. Starte die Partie und ziehe eine Figur oder tippe nacheinander auf Start und Ziel. Ringe markieren Schlagzüge.'),
+  dialog('Hilfe',el('p','Wähle Gegner, Spielstärke, Farbe und Bedenkzeit. Ziehe eine Figur oder tippe auf Start und Ziel. Ringe markieren Schlagzüge. Zur Rochade ziehst du den König auf sein Zielfeld oder den beteiligten Turm.'),
     el('p','Im Zugverlauf kannst du jede Stellung ansehen. Springe ans Ende, um weiterzuspielen. Zurücknehmen entfernt deinen letzten Zug und die Antwort.'),
-    el('p','Bei einem Remisanspruch erscheint eine Schaltfläche. Die Uhr ist unbegrenzt. Deine Partien und Profile gehören zu diesem Browser.'),
+    el('p','Bei einem Remisanspruch erscheint eine Schaltfläche. Die Uhr läuft auch im Zugverlauf und nach dem Schließen des Tabs weiter. Zurücknehmen entfernt die Zeitboni. Verbrauchte Zeit bleibt abgezogen.'),
     el('p','Die Notation ist international. K steht für König, Q für Dame, R für Turm, B für Läufer und N für Springer.'),credit);
 };

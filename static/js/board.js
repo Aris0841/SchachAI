@@ -35,6 +35,14 @@ export class Board {
     this.selected = null;
     this.enabled = enabled;
     this.moves = enabled ? game.legal : [];
+    if (game === this.game && flipped === this.flipped && !animate) {
+      this.select(null);
+      for (const [key,button] of Object.entries(this.squares))
+        button.toggleAttribute('data-movable',this.moves.some(m => m.uci.startsWith(key)));
+      return;
+    }
+    this.game = game;
+    this.flipped = flipped;
     const squares = {};
     const last = game.history[game.ply - 1]?.uci;
     const fragment = document.createDocumentFragment();
@@ -58,12 +66,21 @@ export class Board {
     this.squares = squares;
     this.node.replaceChildren(fragment);
     if (animate && last && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const from = squares[last.slice(0,2)], to = squares[last.slice(2,4)];
-      const img = to.querySelector('img');
-      img.style.zIndex = 3;
-      img.animate([{transform:'translate(' + (from.offsetLeft-to.offsetLeft) + 'px,' +
-        (from.offsetTop-to.offsetTop) + 'px)'},{transform:'none'}],{duration:180,easing:'ease-out'});
-    }
+      const now = performance.now();
+      const pending = this.flights?.filter(f => f.game === game.id && f.ply+1 === game.ply &&
+        now-f.time < 180 && game.pieces[f.path.slice(2,4)] === f.piece) || [];
+      const {rook} = game.history[game.ply - 1];
+      this.flights = [...pending,...[last,rook].filter(Boolean).map(path => ({
+        path, game:game.id, ply:game.ply, piece:game.pieces[path.slice(2,4)],time:now
+      }))];
+      for (const {path,time} of this.flights) {
+        const from = squares[path.slice(0,2)], to = squares[path.slice(2,4)];
+        const img = to.querySelector('img');
+        img.style.zIndex = path === last ? 4 : 3;
+        img.animate([{transform:'translate(' + (from.offsetLeft-to.offsetLeft) + 'px,' +
+          (from.offsetTop-to.offsetTop) + 'px)'},{transform:'none'}],{duration:180,delay:time-now,easing:'ease-out'});
+      }
+    } else this.flights = [];
   }
 
   select(key) {
@@ -79,11 +96,12 @@ export class Board {
   }
 
   choose(key, dragged = false) {
-    const choices = this.moves.filter(m => this.selected && m.uci.slice(0,4) === this.selected + key);
+    const choices = this.moves.filter(m => this.selected && m.uci.startsWith(this.selected) &&
+      (m.uci.slice(2,4) === key || (m.rook && m.rook.slice(0,2) === key)));
     if (choices.length) {
       this.select(null);
       if (choices.length > 1) this.promote(choices, this.onMove);
-      else this.onMove(choices[0].uci, dragged);
+      else this.onMove(choices[0].uci, dragged && !choices[0].rook);
     } else {
       this.select(this.selected !== key && this.squares[key]?.hasAttribute('data-movable') ? key : null);
     }
@@ -94,7 +112,8 @@ export class Board {
     const button = e.target.closest('button');
     if (!button) return;
     const key = button.dataset.square;
-    if (!button.hasAttribute('data-movable')) {
+    if (!button.hasAttribute('data-movable') || this.moves.some(m =>
+      m.rook && m.uci.startsWith(this.selected) && m.rook.startsWith(key))) {
       this.choose(key);
       return;
     }

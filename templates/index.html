@@ -7,6 +7,7 @@
 <link rel="icon" href="/static/pieces/wn.svg">
 <link rel="stylesheet" href="/static/css/style.css">
 <link rel="stylesheet" href="/static/css/momo.css">
+<link rel="stylesheet" href="/static/css/play.css">
 <script type="module" src="/static/js/app.js"></script>
 </head>
 <body>
@@ -57,10 +58,22 @@
 <div id="novaCard" class="banner"><span>Dein Gegner</span><strong>Nova</strong><small>Schachcomputer</small><img src="/static/nova.svg" alt=""></div>
 <section id="momoCard" hidden>
 <div class="momo-head"><img src="/static/avatars/momo.png" alt=""><div><strong>Momo</strong><small>Personalisierter Trainingsgegner</small></div></div>
-<p>Trainiert anhand seiner echten Schachpartien. Unberechenbar auf dem Brett, zuverlässig beim Hellen.</p>
+<p>Persönlicher Spielstil aus echten Partien. Unberechenbar auf dem Brett, zuverlässig beim Hellen.</p>
 <small id="momoStatus"></small>
 <button id="momoProfile">{{icon('user')}}Profil &amp; Einstellungen</button>
 </section>
+<div id="momoOptions" hidden>
+<label for="momoDifficulty">Momos Spielstärke</label>
+<select id="momoDifficulty">
+<option value="1">1 · Entspannter Momo</option>
+<option value="2" selected>2 · Original Momo</option>
+<option value="3">3 · Konzentrierter Momo</option>
+<option value="4">4 · Motivierter Momo</option>
+<option value="5">5 · Momo im Meistermodus</option>
+</select>
+<small id="strengthHint"></small>
+<label class="choice">Sprüche<select id="speechMode"></select></label>
+</div>
 <fieldset id="levels"><legend>Spielstärke</legend>
 {% for id,label in [('easy','Anfänger'), ('normal','Normal'), ('hard','Fortgeschritten')] %}
 <button data-level="{{id}}"><i class="bars b{{loop.index}}"><b></b><b></b><b></b></i>{{label}}</button>
@@ -70,12 +83,31 @@
 <button data-color="random">{{icon('shuffle')}}Zufällig</button>
 <button data-color="black"><img src="/static/pieces/bk.svg" alt="">Schwarz</button>
 </fieldset>
+<div id="timeOptions">
+<label for="preset">Bedenkzeit</label>
+<select id="preset">
+<option value="none">∞ · Ohne Zeitlimit</option>
+{% for category, presets in [('Bullet',[(1,0),(2,1)]), ('Blitz',[(3,0),(3,2),(5,0),(5,3)]), ('Rapid',[(10,0),(15,10),(20,0),(30,0)])] %}
+<optgroup label="{{category}}">
+{% for minutes,bonus in presets %}
+<option value="{{minutes}}+{{bonus}}">{{category}} · {{minutes}} min{% if bonus %} + {{bonus}} s{% endif %}</option>
+{% endfor %}
+</optgroup>
+{% endfor %}
+<option value="custom">Benutzerdefiniert</option>
+</select>
+<div id="customTime" hidden>
+<label>Minuten<input id="minutes" type="number" min="0.05" max="1440" step="any" value="10" required></label>
+<label>Bonus pro Zug (s)<input id="increment" type="number" min="0" max="3600" step="1" value="0" required></label>
+</div>
+</div>
 <button class="primary" id="start">{{icon('play')}}Partie starten</button>
 <button id="cancel" hidden>Zurück zur Partie</button>
 </section>
 <section id="match" hidden>
 <header><h1 id="title">Gegen Computer</h1><a id="download" title="PGN exportieren" aria-label="PGN exportieren" class="mini">{{icon('download')}}</a></header>
 <div id="status" role="status"></div>
+<button id="liveMomo" hidden></button>
 <h2>{{icon('list')}}Zugverlauf</h2>
 <div id="history"></div>
 <div id="transport">
